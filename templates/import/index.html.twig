@@ -1,0 +1,63 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Import CSV{% endblock %}
+
+{% block flash_messages %}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}" role="{{ label == 'danger' ? 'alert' : 'status' }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+{% endblock %}
+
+{% block main %}
+    <p class="text-muted">Sélectionnez les fichiers CSV UTF-8 séparés par des points-virgules. Consultez la documentation d'import pour les noms et colonnes attendus.</p>
+    <div class="card mb-4">
+        <div class="card-body">
+    <details>
+        <summary class="fw-bold">Format des fichiers</summary>
+        <p>Les identifiants sont des entiers positifs ; les références désignent les identifiants du même lot ou de la base. Pour la structure, seul l'identifiant est obligatoire ; pour les relations, les deux colonnes sont obligatoires. Les booléens valent 0 ou 1 et les dates respectent le format AAAA-MM-JJ HH:MM:SS.</p>
+        <ul>
+            <li>departements.csv : id;libelle;logo_name;tel_contact;couleur;description</li>
+            <li>diplomes.csv : id;libelle;sigle;departement_id;parcours_id</li>
+            <li>annees.csv : id;libelle;ordre;libelle_long;opt_alternance;actif;diplome_id</li>
+            <li>semestres.csv : id;libelle;ordre_annee;actif;nb_groupes_cm;nb_groupes_td;nb_groupes_tp;ordre_lmd;code_element;date_creation;date_modification;annee_id</li>
+            <li>types_groupes.csv : id;libelle;mutualise;ordre_semestre;type</li>
+            <li>groupes.csv : id;libelle;code_apogee;ordre;type_groupe_id;parcours_id</li>
+            <li>referentiels.csv : id;libelle;description;annee_publication;departement_id</li>
+            <li>parcours.csv : id;libelle;code;actif;formation_continue;referentiel_id</li>
+            <li>competences.csv : id;libelle;nom_court;couleur;code;ue;referentiel_id</li>
+            <li>niveaux.csv : id;libelle;ordre;competence_id;annee_id</li>
+            <li>apprentissages_critiques.csv : id;libelle;code;niveau_id</li>
+            <li>type_groupe_semestres.csv : type_groupe_id;semestre_id</li>
+            <li>niveau_parcours.csv : niveau_id;parcours_id</li>
+            <li>utilisateurs.csv : type;username;email;nom;prenom;semestre_id;groupe_ids;departement_ids</li>
+        </ul>
+        <p>Pour les utilisateurs, toutes les colonnes sont nécessaires et les cinq premières valeurs sont obligatoires. Le type est « etudiant » ou « enseignant » ; les listes de groupes ou de départements utilisent | entre les identifiants.</p>
+    </details>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-body">
+    <h2 class="h5">Importer les fichiers</h2>
+    <p class="text-muted">Les comptes existants sont ignorés. Les identifiants de structure déjà utilisés provoquent l'annulation de l'import.</p>
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_token" value="{{ csrf_token('import') }}">
+        <label class="form-label" for="files">Fichiers CSV</label>
+        <input class="form-control mb-3" id="files" type="file" name="files[]" accept=".csv,text/csv" multiple required>
+        <button class="btn btn-primary" type="submit">Importer</button>
+    </form>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-body">
+    <h2 class="h5">Renvoyer une invitation</h2>
+    <form method="post" action="{{ path('admin_import_invitation') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('import_invitation') }}">
+        <label class="form-label" for="username">Identifiant du compte non activé</label>
+        <input class="form-control mb-3" id="username" name="username" required>
+        <button class="btn btn-primary" type="submit">Envoyer</button>
+    </form>
+        </div>
+    </div>
+{% endblock %}

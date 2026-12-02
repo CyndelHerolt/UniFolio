@@ -28,15 +28,22 @@ use App\Entity\Trace;
 use App\Entity\TypeGroupe;
 use App\Entity\Users;
 use App\Entity\Validation;
+use App\Service\Import\CsvFiles;
+use App\Service\Import\StructureImport;
+use App\Service\Import\UserImport;
+use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[AdminDashboard(routePath:'/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
@@ -47,6 +54,13 @@ class DashboardController extends AbstractDashboardController
         return $this->render('Admin/dashboard.html.twig', [
             'site' => $site,
         ]);
+    }
+
+    #[AdminRoute(path: '/import', name: 'import', options: ['methods' => ['GET', 'POST']])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function import(Request $request, ImportController $controller, CsvFiles $csv, StructureImport $structure, UserImport $users, EntityManagerInterface $em): Response
+    {
+        return $controller->index($request, $csv, $structure, $users, $em);
     }
 
     public function configureDashboard(): Dashboard

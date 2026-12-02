@@ -8,6 +8,8 @@
     <p>
         Depuis cette interface, gérer les éléments de votre structure
     </p>
+    <a class="btn btn-primary" href="{{ path('admin_import') }}">Importer la structure et les utilisateurs (CSV)</a>
+    <hr>
     {% if site === "IUTTroyes" %}
         <a href="{{ path('app_synchro_intranet_structure') }}"><button type="button" class="btn btn-primary">Synchronisation Intranet - Structure</button></a>
         <br>

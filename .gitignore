@@ -38,3 +38,6 @@ workspace.xml
 /.phpcs-cache
 /phpcs.xml
 ###< squizlabs/php_codesniffer ###
+
+# Dump local UniFolio
+/db_unifolio.sql
